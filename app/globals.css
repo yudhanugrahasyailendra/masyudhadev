@@ -223,76 +223,246 @@
   color: #d4d4da;
 }
 
-/* PRESS START gate (user gesture that unlocks the soundtrack) */
+/* Memory card start dialog (user gesture that unlocks the soundtrack).
+   Proportions follow the WE10 PS2 reference (1917x1078 screen, 1595px wide
+   panel): every size is expressed in --u = panel width / 1595. */
 .pes-start {
   position: fixed;
   inset: 0;
   z-index: 210;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
   padding: 16px;
-  border: 0;
   background: #000000;
-  color: #ffffff;
+  transition: opacity 0.2s ease;
+}
+
+.pes-start.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pes-mc {
+  --mc-w: min(83.2vw, 148vh);
+  --u: calc(var(--mc-w) / 1595);
+  position: relative;
+  width: var(--mc-w);
+  /* Reference panel sits slightly above the vertical centre */
+  margin-top: calc(var(--u) * -112);
+  padding: calc(var(--u) * 10) calc(var(--u) * 4);
+  border-radius: calc(var(--u) * 16);
+  background: linear-gradient(180deg, #a2a4a5 0%, #8d8f90 50%, #7f8182 100%);
+  font-family: var(--font-mplus-rounded), var(--font-saira), sans-serif;
+  animation: pes-mc-open 0.3s ease-out both;
+}
+
+/* Slate panel with chamfered corners; the grey frame shows through the cuts */
+.pes-mc-inner {
+  --cx: calc(var(--u) * 42);
+  --cy: calc(var(--u) * 20);
+  padding: calc(var(--u) * 34) calc(var(--u) * 58) calc(var(--u) * 45);
+  background: linear-gradient(180deg, #405159 0%, #37474e 50%, #2f3c42 100%);
+  clip-path: polygon(
+    var(--cx) 0,
+    calc(100% - var(--cx)) 0,
+    100% var(--cy),
+    100% calc(100% - var(--cy)),
+    calc(100% - var(--cx)) 100%,
+    var(--cx) 100%,
+    0 calc(100% - var(--cy)),
+    0 var(--cy)
+  );
+}
+
+.pes-mc-body {
+  width: 100%;
+}
+
+/* The PS2 picture is 4:3 stretched to 16:9, so glyphs look wide: lay the
+   copy out at 1/1.2 width, then stretch it back horizontally. */
+.pes-mc-copy {
+  --mc-stretch: 1.3;
+  width: calc(100% / var(--mc-stretch));
+  transform: scaleX(var(--mc-stretch));
+  transform-origin: left top;
+}
+
+.pes-mc-title,
+.pes-mc-text {
+  margin: 0;
+  font-size: max(14px, calc(var(--u) * 42));
+  font-weight: 500;
+  line-height: 1.27;
+  letter-spacing: 0.07em;
+}
+
+.pes-mc-title {
+  color: #22b4e8;
+}
+
+.pes-mc-text {
+  color: #f2f3f3;
+}
+
+.pes-mc-text p {
+  margin: 0;
+}
+
+/* Keep the panel the same size while saving: the text area always reserves
+   three lines and the footer is as tall as the two buttons. */
+.pes-mc-text {
+  min-height: calc(1.27em * 3);
+}
+
+.pes-mc-footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--u) * 107);
+  margin-top: calc(var(--u) * 56);
+}
+
+.pes-mc-actions {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 13);
+}
+
+/* Unselected: grey. The selected (cursor) button turns yellow, like the game */
+.pes-mc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: max(34px, calc(var(--u) * 47));
+  padding: 0;
+  border: max(2px, calc(var(--u) * 3)) solid #262e32;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #c6cfce 0%, #b6c0bf 55%, #a9b3b2 100%);
   font: inherit;
+  font-size: max(15px, calc(var(--u) * 42));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #111416;
   cursor: pointer;
+  transition: filter 0.1s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.pes-start:focus-visible {
+.pes-mc-btn-label {
+  display: inline-block;
+  transform: scaleX(1.3);
+}
+
+.pes-mc-btn.is-selected {
+  background: linear-gradient(180deg, #dcbd38 0%, #d2b22c 55%, #c3a223 100%);
+  box-shadow: 0 0 0 max(2px, calc(var(--u) * 4)) #606a6f;
+  /* Game-style cursor: the selected option pulses */
+  animation: pes-mc-cursor-blink 0.9s ease-in-out infinite;
+}
+
+/* Stop blinking once a choice is confirmed */
+.pes-mc-btn.is-selected:disabled {
+  animation: none;
+}
+
+@keyframes pes-mc-cursor-blink {
+  0%,
+  100% {
+    filter: brightness(1.12) saturate(1.1);
+  }
+  50% {
+    filter: brightness(0.72) saturate(0.85);
+  }
+}
+
+.pes-mc-btn:focus-visible {
   outline: none;
 }
 
-.pes-start:focus-visible .pes-start-prompt {
-  text-decoration: underline;
-  text-underline-offset: 6px;
+.pes-mc-btn:disabled {
+  cursor: default;
+  filter: saturate(0.55) brightness(0.8);
 }
 
-.pes-start-brand {
-  font-size: clamp(14px, 2.4vw, 18px);
-  font-weight: 800;
-  letter-spacing: 0.28em;
-  color: #d4d4da;
-  animation: pes-fade-in 0.6s ease-out 0.15s both;
+.pes-mc-progress {
+  position: relative;
+  height: max(12px, calc(var(--u) * 22));
+  border: max(2px, calc(var(--u) * 3)) solid #262e32;
+  background: #1b2529;
+  overflow: hidden;
 }
 
-.pes-start-prompt {
-  font-family: var(--font-saira-condensed), sans-serif;
-  font-size: clamp(22px, 5vw, 40px);
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: 0.14em;
-  color: #ff5a63;
-  text-shadow: 0 0 18px rgba(224, 48, 58, 0.55);
-  animation: pes-start-blink 1.2s steps(1, end) 0.5s infinite both;
+.pes-mc-progress-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: repeating-linear-gradient(
+    90deg,
+    #22b4e8 0 calc(var(--u) * 28),
+    #1a8ab5 calc(var(--u) * 28) calc(var(--u) * 32)
+  );
+  animation: pes-mc-progress var(--mc-save-ms, 2600ms) linear forwards;
 }
 
-.pes-start-hint {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #8f8f99;
-  animation: pes-fade-in 0.6s ease-out 0.6s both;
+.pes-mc-progress.is-done .pes-mc-progress-fill {
+  animation: none;
+  transform: scaleX(1);
 }
 
-@keyframes pes-start-blink {
-  0% {
+@keyframes pes-mc-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pes-mc-open {
+  from {
+    opacity: 0;
+  }
+  to {
     opacity: 1;
   }
-  50% {
-    opacity: 0;
+}
+
+/* Phones: use the full width and let the text wrap naturally */
+@media (max-width: 720px) {
+  .pes-mc {
+    --mc-w: calc(100vw - 32px);
+    margin-top: 0;
+  }
+
+  .pes-mc-inner {
+    padding: 18px 16px 20px;
+  }
+
+  .pes-mc-actions {
+    gap: 8px;
+  }
+
+  .pes-mc-footer {
+    min-height: 76px;
+    margin-top: 20px;
+  }
+
+  .pes-mc-br {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pes-start-brand,
-  .pes-start-prompt,
-  .pes-start-hint {
+  .pes-mc,
+  .pes-mc-btn.is-selected {
     animation: none;
+  }
+
+  .pes-start {
+    transition: none;
   }
 }
 

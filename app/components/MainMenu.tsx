@@ -7,8 +7,8 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
+import MemoryCardDialog, { type OptionFileChoice } from './MemoryCardDialog';
 import OpeningIntro from './OpeningIntro';
-import PressStart from './PressStart';
 import SoundtrackPlayer, { type SoundtrackHandle } from './SoundtrackPlayer';
 import {
   CAREER_ITEMS,
@@ -24,31 +24,42 @@ interface MainMenuProps {
   initialTab?: MenuId;
 }
 
+type Phase = 'start' | 'intro' | 'done';
+
 export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
   const initialIndex = Math.max(
     0,
     MENU_ITEMS.findIndex((item) => item.id === initialTab)
   );
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
-  const [phase, setPhase] = useState<'start' | 'intro' | 'done'>('start');
   const soundtrackRef = useRef<SoundtrackHandle>(null);
-  const startedRef = useRef(false);
+
+  // The memory card dialog is shown on every page load.
+  const [phase, setPhase] = useState<Phase>('start');
 
   const currentItem = MENU_ITEMS[selectedIndex];
 
-  const handleStart = useCallback(() => {
-    if (startedRef.current) return;
-    startedRef.current = true;
-    // Must run synchronously inside the click/keydown so audio is allowed.
-    soundtrackRef.current?.start();
-    setPhase('intro');
+  // Runs inside the "Save" click, while the browser still allows audio.
+  const handleSaveGesture = useCallback(() => {
+    soundtrackRef.current?.unlock();
   }, []);
+
+  const handleDialogClose = useCallback(
+    (choice: OptionFileChoice) => {
+      if (choice === 'saved') soundtrackRef.current?.start();
+      setPhase('intro');
+    },
+    []
+  );
 
   const handleIntroComplete = useCallback(() => {
     setPhase('done');
   }, []);
 
   useEffect(() => {
+    // The memory card dialog handles its own arrow keys.
+    if (phase === 'start') return;
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
 
@@ -65,7 +76,7 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [phase]);
 
   const handleSelectNext = () => {
     setSelectedIndex((prev) => (prev + 1) % MENU_ITEMS.length);
@@ -77,7 +88,12 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
 
   return (
     <div className={`pes-shell${phase === 'intro' ? ' is-intro' : ''}`}>
-      {phase === 'start' && <PressStart onStart={handleStart} />}
+      {phase === 'start' && (
+        <MemoryCardDialog
+          onSaveGesture={handleSaveGesture}
+          onClose={handleDialogClose}
+        />
+      )}
       {phase === 'intro' && <OpeningIntro onComplete={handleIntroComplete} />}
       <svg aria-hidden="true" className="pes-bg-svg">
         <defs>

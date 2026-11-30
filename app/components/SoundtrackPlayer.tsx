@@ -13,7 +13,16 @@ const TRACK_SRC = encodeURI('/sounds/Winning Eleven 10 - Edit Funk Jam.mp3');
 const DEFAULT_VOLUME = 0.45;
 
 export interface SoundtrackHandle {
-  /** Start the music. Must be called from inside a user gesture handler. */
+  /**
+   * Call synchronously inside a user gesture (click/keypress). Plays and
+   * immediately pauses the track so the browser marks it as user-initiated,
+   * allowing `start()` to play it later without another gesture.
+   */
+  unlock: () => void;
+  /**
+   * Start the music. Works after `unlock()` or once the page has had user
+   * interaction; otherwise the BGM button blinks to ask for a click.
+   */
   start: () => void;
 }
 
@@ -24,7 +33,7 @@ interface SoundtrackPlayerProps {
 /**
  * Background music player.
  *
- * - Music starts when the visitor presses the PRESS START screen (via `ref`).
+ * - Music is started by the memory card dialog's "Save" choice (via `ref`).
  * - Afterwards it is controlled only by the BGM button or the "M" shortcut;
  *   clicks elsewhere on the page never toggle it.
  * - If playback is still refused, the BGM button blinks as a hint.
@@ -33,6 +42,8 @@ export default function SoundtrackPlayer({ ref }: SoundtrackPlayerProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   // True once the visitor explicitly paused, so we never auto-resume.
   const manualPauseRef = useRef(false);
+  // Ignore the play/pause events fired by unlock().
+  const unlockingRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   // True when the browser refused playback — the BGM button blinks as a hint.
   const [needsGesture, setNeedsGesture] = useState(false);
@@ -51,12 +62,24 @@ export default function SoundtrackPlayer({ ref }: SoundtrackPlayerProps) {
       .catch(() => false);
   }, []);
 
-  // Called by the PRESS START screen. It runs synchronously inside that
-  // click/keydown handler, so the browser treats it as a user gesture and
-  // allows audible playback.
   useImperativeHandle(
     ref,
     () => ({
+      unlock: () => {
+        const audio = audioRef.current;
+        if (!audio || !audio.paused) return;
+        audio.muted = false;
+        unlockingRef.current = true;
+        const playPromise = audio.play();
+        audio.pause();
+        void playPromise
+          .catch(() => {
+            // AbortError from the immediate pause is expected.
+          })
+          .finally(() => {
+            unlockingRef.current = false;
+          });
+      },
       start: () => {
         const audio = audioRef.current;
         if (!audio || !audio.paused || manualPauseRef.current) return;
@@ -115,10 +138,14 @@ export default function SoundtrackPlayer({ ref }: SoundtrackPlayerProps) {
         preload="auto"
         playsInline
         onPlay={() => {
+          if (unlockingRef.current) return;
           setIsPlaying(true);
           setNeedsGesture(false);
         }}
-        onPause={() => setIsPlaying(false)}
+        onPause={() => {
+          if (unlockingRef.current) return;
+          setIsPlaying(false);
+        }}
       />
 
       <button

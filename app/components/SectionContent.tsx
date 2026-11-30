@@ -1,4 +1,7 @@
 import Image from 'next/image';
+// Static import: the URL carries a content hash, so replacing the file
+// shows the new photo right away instead of a cached old one.
+import profilePhoto from '@/public/images/profile/Yudha.jpg';
 import {
   CAREER_ITEMS,
   CONTACTS,
@@ -22,7 +25,8 @@ export default function SectionContent({ id }: SectionContentProps) {
             <div className="pes-player-frame">
               <figure className="pes-player-photo">
                 <Image
-                  src="/images/profile/Yudha.jpg"
+                  src={profilePhoto}
+                  placeholder="blur"
                   alt="Foto Yudha Nugraha Syailendra"
                   fill
                   sizes="(max-width: 640px) 110px, 190px"

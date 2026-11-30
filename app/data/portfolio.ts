@@ -57,7 +57,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'skills',
     label: 'TECHSTACK',
     kicker: 'TECH STACK',
-    hint: 'Sesi latihan: React, Next.js, Vue.js, TypeScript, Laravel, Java, Docker, PostgreSQL, dan lainnya.',
+    hint: 'Techstack: React, Next.js, Vue.js, TypeScript, Laravel, Java, Docker, PostgreSQL, dan lainnya.',
   },
   {
     id: 'contact',

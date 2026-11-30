@@ -77,11 +77,259 @@
 
 .pes-controls {
   display: flex;
-  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
   color: #b8b8c0;
+}
+
+.pes-bgm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #b8b8c0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pes-bgm-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 90, 99, 0.65);
+  background: rgba(224, 48, 58, 0.14);
+}
+
+.pes-bgm-btn:focus-visible {
+  outline: 2px solid #ff5a63;
+  outline-offset: 4px;
+}
+
+.pes-bgm-btn.is-playing {
+  color: #ffffff;
+  border-color: #ff5a63;
+  background: linear-gradient(180deg, rgba(58, 12, 16, 0.9), rgba(22, 4, 6, 0.9));
+}
+
+.pes-bgm-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.pes-bgm-bar {
+  width: 2.5px;
+  height: 4px;
+  background: #8f8f99;
+  transition: background-color 0.15s ease;
+}
+
+.pes-bgm-bar:nth-child(2) {
+  height: 8px;
+}
+
+.pes-bgm-bar:nth-child(3) {
+  height: 6px;
+}
+
+.pes-bgm-btn.is-playing .pes-bgm-bar {
+  background: #ff5a63;
+  animation: pes-eq 0.75s ease-in-out infinite alternate;
+}
+
+.pes-bgm-btn.is-playing .pes-bgm-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.pes-bgm-btn.is-playing .pes-bgm-bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes pes-eq {
+  0% {
+    height: 3px;
+  }
+  100% {
+    height: 12px;
+  }
+}
+
+.pes-bgm-label {
+  white-space: nowrap;
+}
+
+.pes-bgm-track {
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #9a9aa2;
+  white-space: nowrap;
+}
+
+.pes-bgm-btn.is-playing .pes-bgm-track {
+  color: #d4d4da;
+}
+
+.pes-audio-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: rgba(7, 7, 9, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+}
+
+.pes-audio-gate-card {
+  width: 100%;
+  max-width: 520px;
+  padding: clamp(22px, 4vh, 32px) clamp(18px, 4vw, 28px);
+  background: radial-gradient(ellipse at 50% 0%, rgba(58, 12, 16, 0.72), rgba(14, 14, 18, 0.96) 65%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid #e0303a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.pes-audio-gate-brand {
+  font-family: var(--font-saira-condensed), sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.34em;
+  color: #b8b8c0;
+}
+
+.pes-audio-gate-badge {
+  margin-top: 2px;
+  margin-bottom: 4px;
+  width: 158px;
+  height: 112px;
+}
+
+.pes-audio-gate-badge .pes-badge-text {
+  font-size: 12px;
+  padding: 3px 8px;
+}
+
+.pes-audio-gate-badge .pes-badge-num {
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+}
+
+.pes-audio-gate-track {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 90, 99, 0.35);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: #ff8a90;
+}
+
+.pes-audio-gate-eq .pes-bgm-bar {
+  background: #ff5a63;
+  animation: pes-eq 0.75s ease-in-out infinite alternate;
+}
+
+.pes-audio-gate-eq .pes-bgm-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.pes-audio-gate-eq .pes-bgm-bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.pes-audio-gate-btn {
+  margin-top: 4px;
+  padding: 13px clamp(20px, 6vw, 34px);
+  border: 0;
+  background: #e0303a;
+  color: #ffffff;
+  font-family: var(--font-saira-condensed), sans-serif;
+  font-weight: 800;
+  font-size: clamp(17px, 4.5vw, 22px);
+  letter-spacing: 0.16em;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+  animation: pes-pulse 1.8s ease-in-out infinite;
+}
+
+.pes-audio-gate-btn:hover {
+  background: #ff444f;
+  transform: scale(1.03);
+}
+
+.pes-audio-gate-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+@keyframes pes-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(255, 90, 99, 0);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(255, 90, 99, 0.45);
+  }
+}
+
+.pes-audio-gate-hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #c4c4cc;
+  max-width: 360px;
+}
+
+.pes-audio-gate-skip {
+  background: none;
+  border: 0;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f8f99;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.pes-audio-gate-skip:hover {
+  color: #f2f2f2;
+}
+
+.pes-audio-gate-skip:focus-visible {
+  outline: 2px solid #ff5a63;
+  outline-offset: 3px;
 }
 
 .pes-control-btn {
@@ -588,6 +836,10 @@
     padding: 20px 24px 0;
   }
 
+  .pes-bgm-track {
+    display: none;
+  }
+
   .pes-main {
     flex-direction: column;
     flex-wrap: nowrap;
@@ -697,9 +949,15 @@
   }
 
   .pes-controls {
-    gap: 14px;
+    gap: 10px;
     font-size: 11px;
     letter-spacing: 0.1em;
+  }
+
+  .pes-bgm-btn {
+    padding: 4px 10px;
+    font-size: 11px;
+    gap: 6px;
   }
 
   .pes-main {

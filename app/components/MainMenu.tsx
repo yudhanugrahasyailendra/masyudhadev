@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
+import SoundtrackPlayer from './SoundtrackPlayer';
 import {
   CAREER_ITEMS,
   CONTACTS,
@@ -82,6 +83,7 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
           MASYUDHA<span className="pes-brand-dot">.</span>DEV
         </div>
         <div className="pes-controls">
+          <SoundtrackPlayer />
           <button
             type="button"
             className="pes-control-btn"

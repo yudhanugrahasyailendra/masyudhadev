@@ -1,7 +1,15 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties } from 'react';
-import SoundtrackPlayer from './SoundtrackPlayer';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
+import OpeningIntro from './OpeningIntro';
+import PressStart from './PressStart';
+import SoundtrackPlayer, { type SoundtrackHandle } from './SoundtrackPlayer';
 import {
   CAREER_ITEMS,
   CONTACTS,
@@ -22,8 +30,23 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
     MENU_ITEMS.findIndex((item) => item.id === initialTab)
   );
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
+  const [phase, setPhase] = useState<'start' | 'intro' | 'done'>('start');
+  const soundtrackRef = useRef<SoundtrackHandle>(null);
+  const startedRef = useRef(false);
 
   const currentItem = MENU_ITEMS[selectedIndex];
+
+  const handleStart = useCallback(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    // Must run synchronously inside the click/keydown so audio is allowed.
+    soundtrackRef.current?.start();
+    setPhase('intro');
+  }, []);
+
+  const handleIntroComplete = useCallback(() => {
+    setPhase('done');
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -53,7 +76,9 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
   };
 
   return (
-    <div className="pes-shell">
+    <div className={`pes-shell${phase === 'intro' ? ' is-intro' : ''}`}>
+      {phase === 'start' && <PressStart onStart={handleStart} />}
+      {phase === 'intro' && <OpeningIntro onComplete={handleIntroComplete} />}
       <svg aria-hidden="true" className="pes-bg-svg">
         <defs>
           <pattern id="hex" width="168" height="97" patternUnits="userSpaceOnUse">
@@ -83,7 +108,7 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
           MASYUDHA<span className="pes-brand-dot">.</span>DEV
         </div>
         <div className="pes-controls">
-          <SoundtrackPlayer />
+          <SoundtrackPlayer ref={soundtrackRef} />
           <button
             type="button"
             className="pes-control-btn"

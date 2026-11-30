@@ -37,7 +37,7 @@ export interface ContactItem {
 export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'profile',
-    label: 'KICK OFF',
+    label: 'MATCH',
     kicker: 'PROFIL PEMAIN',
     hint: 'Kenalan dulu dengan Yudha — fullstack developer yang siap turun ke lapangan untuk proyek web kamu.',
   },

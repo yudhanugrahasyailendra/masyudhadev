@@ -1,4 +1,4 @@
-export type MenuId = 'profile' | 'career' | 'projects' | 'skills' | 'cv' | 'contact';
+export type MenuId = 'profile' | 'career' | 'projects' | 'skills' | 'contact';
 
 export interface MenuItem {
   id: MenuId;
@@ -37,37 +37,31 @@ export interface ContactItem {
 export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'profile',
-    label: 'MATCH',
-    kicker: 'PROFIL PEMAIN',
-    hint: 'Kenalan dulu dengan Yudha — fullstack developer yang siap turun ke lapangan untuk proyek web kamu.',
+    label: 'ABOUT ME',
+    kicker: 'PROFIL',
+    hint: 'Kenalan dulu dengan Yudha — fullstack developer yang siap turun ke lapangan untuk proyek web kamu. Unduh CV terbaru di sini.',
   },
   {
     id: 'career',
-    label: 'MASTER LEAGUE',
+    label: 'EXPERIENCE',
     kicker: 'KARIER',
     hint: 'Riwayat karier dari Staff Programmer hingga Fullstack Developer — empat klub, satu misi.',
   },
   {
     id: 'projects',
-    label: 'LEAGUE',
+    label: 'PROJECTS',
     kicker: '11 PROYEK',
     hint: 'Klasemen proyek: dari sistem kepegawaian pemerintah kota hingga billing terminal peti kemas.',
   },
   {
     id: 'skills',
-    label: 'TRAINING',
+    label: 'TECHSTACK',
     kicker: 'TECH STACK',
     hint: 'Sesi latihan: React, Next.js, Vue.js, TypeScript, Laravel, Java, Docker, PostgreSQL, dan lainnya.',
   },
   {
-    id: 'cv',
-    label: 'EDIT',
-    kicker: 'CURRICULUM VITAE',
-    hint: 'Lihat data pemain lengkap — unduh CV terbaru.',
-  },
-  {
     id: 'contact',
-    label: 'OPTIONS',
+    label: 'CONTACT ME',
     kicker: 'KONTAK',
     hint: 'Mau ajak kerja sama? Kirim email atau sapa lewat GitHub, LinkedIn, dan Instagram.',
   },

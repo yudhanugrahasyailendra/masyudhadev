@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect } from 'react';
 
 interface OpeningIntroProps {
@@ -7,6 +8,13 @@ interface OpeningIntroProps {
 }
 
 export const OPENING_DURATION_MS = 2400;
+
+/**
+ * Transparent version of public/images/logo/masyudhadev.jfif for dark
+ * backgrounds (white background removed, "PORTFOLIO" text turned white).
+ * Served unoptimized so MainMenu can preload this exact URL ahead of time.
+ */
+export const LOGO_SRC = '/images/logo/masyudhadev-intro.png';
 
 export default function OpeningIntro({ onComplete }: OpeningIntroProps) {
   useEffect(() => {
@@ -79,19 +87,16 @@ export default function OpeningIntro({ onComplete }: OpeningIntroProps) {
         />
       </svg>
 
-      {/* Center Winning Eleven 10 style emblem adapted to Yudha Dev. 26 */}
+      {/* Center emblem: the Masyudha.DEV portfolio logo */}
       <div className="pes-intro-emblem">
-        <div className="pes-intro-kicker">FULLSTACK DEVELOPER</div>
-        <div className="pes-intro-lockup">
-          <div className="pes-intro-bar-outer">
-            <div className="pes-intro-bar-inner">
-              <span className="pes-intro-title">Yudha Dev.</span>
-            </div>
-          </div>
-          <div className="pes-intro-circle">
-            <span className="pes-intro-num">26</span>
-          </div>
-        </div>
+        <Image
+          className="pes-intro-logo"
+          src={LOGO_SRC}
+          alt=""
+          width={1200}
+          height={426}
+          unoptimized
+        />
       </div>
 
       {/* Fullscreen white flash peak */}

@@ -28,8 +28,8 @@ const FADE_OUT_MS = 200;
 const SAVING_BLIP_MS = 520;
 
 const OPTIONS = [
-  { label: 'Save', choice: 'saved' },
-  { label: 'Cancel', choice: 'cancelled' },
+  { label: 'Load Portfolio', choice: 'saved' },
+  { label: 'Continue Anyway', choice: 'cancelled' },
 ] as const;
 
 /**
@@ -175,20 +175,18 @@ export default function MemoryCardDialog({
               <div id="pes-mc-text" className="pes-mc-text" aria-live="polite">
                 {status === 'idle' && (
                   <p>
-                    The Option File has not been loaded.
+                    Visitor data for masyudhadev.com has not been loaded yet.
                     <br />
-                    Save this data by overwriting the default Option
-                    <br className="pes-mc-br" /> File or create a new Option
-                    File.
+                    Create a new session to explore featured projects, experiments, and developer
+                    <br className="pes-mc-br" /> logs from Masyudha
                   </p>
                 )}
                 {status === 'saving' && (
                   <p>
-                    Saving... Do not remove the MEMORY CARD (PS2) in MEMORY CARD
-                    slot 1, the controller, or reset/switch off the console.
+                    Loading masyudhadev.com portfolio data... Do not close this browser tab or reset the page while loading.
                   </p>
                 )}
-                {status === 'done' && <p>Save completed.</p>}
+                {status === 'done' && <p>Load completed.</p>}
               </div>
             </div>
 

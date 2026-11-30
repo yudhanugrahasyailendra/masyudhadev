@@ -7,18 +7,14 @@ import {
   useState,
   type CSSProperties,
 } from 'react';
+import { preload } from 'react-dom';
+import LogoBadge, { BADGE_LOGO_SRC } from './LogoBadge';
 import MemoryCardDialog, { type OptionFileChoice } from './MemoryCardDialog';
-import OpeningIntro from './OpeningIntro';
+import MenuModal from './MenuModal';
+import OpeningIntro, { LOGO_SRC } from './OpeningIntro';
 import SoundtrackPlayer, { type SoundtrackHandle } from './SoundtrackPlayer';
-import {
-  CAREER_ITEMS,
-  CONTACTS,
-  CV_URL,
-  MENU_ITEMS,
-  PROJECTS,
-  SKILL_GROUPS,
-  type MenuId,
-} from '@/app/data/portfolio';
+import { MENU_ITEMS, type MenuId } from '@/app/data/portfolio';
+import { playCursorTick } from '@/app/lib/sfx';
 
 interface MainMenuProps {
   initialTab?: MenuId;
@@ -27,12 +23,37 @@ interface MainMenuProps {
 type Phase = 'start' | 'intro' | 'done';
 
 export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
+  // Fetch both logo versions while the memory card dialog is still up.
+  preload(LOGO_SRC, { as: 'image' });
+  preload(BADGE_LOGO_SRC, { as: 'image' });
+
   const initialIndex = Math.max(
     0,
     MENU_ITEMS.findIndex((item) => item.id === initialTab)
   );
   const [selectedIndex, setSelectedIndex] = useState(initialIndex);
+  const selectedRef = useRef(initialIndex);
   const soundtrackRef = useRef<SoundtrackHandle>(null);
+
+  // Popup showing the selected menu's content.
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const goTo = useCallback((index: number) => {
+    if (index === selectedRef.current) return;
+    selectedRef.current = index;
+    setSelectedIndex(index);
+    playCursorTick();
+  }, []);
+
+  const openMenu = useCallback(
+    (index: number) => {
+      goTo(index);
+      setModalOpen(true);
+    },
+    [goTo]
+  );
+
+  const handleModalClose = useCallback(() => setModalOpen(false), []);
 
   // The memory card dialog is shown on every page load.
   const [phase, setPhase] = useState<Phase>('start');
@@ -57,33 +78,40 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
   }, []);
 
   useEffect(() => {
-    // The memory card dialog handles its own arrow keys.
-    if (phase === 'start') return;
+    // The memory card dialog handles its own keys, and so does the popup.
+    if (phase === 'start' || modalOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
 
+      const current = selectedRef.current;
       if (event.key === 'ArrowUp') {
         event.preventDefault();
-        setSelectedIndex((prev) => (prev - 1 + MENU_ITEMS.length) % MENU_ITEMS.length);
+        goTo((current - 1 + MENU_ITEMS.length) % MENU_ITEMS.length);
       } else if (event.key === 'ArrowDown') {
         event.preventDefault();
-        setSelectedIndex((prev) => (prev + 1) % MENU_ITEMS.length);
+        goTo((current + 1) % MENU_ITEMS.length);
       } else if (event.key === 'Escape') {
-        setSelectedIndex(0);
+        goTo(0);
+      } else if (event.key === 'Enter' && phase === 'done') {
+        // A focused link/button handles Enter itself (menu buttons via onClick).
+        const target = event.target as HTMLElement | null;
+        if (target?.closest('a, button, input, textarea, select')) return;
+        event.preventDefault();
+        openMenu(current);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [phase]);
+  }, [phase, modalOpen, goTo, openMenu]);
 
   const handleSelectNext = () => {
-    setSelectedIndex((prev) => (prev + 1) % MENU_ITEMS.length);
+    goTo((selectedRef.current + 1) % MENU_ITEMS.length);
   };
 
   const handleBackToHome = () => {
-    setSelectedIndex(0);
+    goTo(0);
   };
 
   return (
@@ -95,6 +123,9 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
         />
       )}
       {phase === 'intro' && <OpeningIntro onComplete={handleIntroComplete} />}
+      {phase === 'done' && modalOpen && (
+        <MenuModal item={currentItem} onClose={handleModalClose} />
+      )}
       <svg aria-hidden="true" className="pes-bg-svg">
         <defs>
           <pattern id="hex" width="168" height="97" patternUnits="userSpaceOnUse">
@@ -162,6 +193,8 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
       </header>
 
       <main className="pes-main">
+        {/* The visible name now lives in the popup; keep a page heading. */}
+        <h1 className="pes-sr-only">Yudha Nugraha Syailendra — Fullstack Developer</h1>
         <div className="pes-left">
           <nav aria-label="Menu utama" className="pes-nav">
             {MENU_ITEMS.map((item, index) => {
@@ -175,7 +208,7 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
                   className="mi"
                   style={style}
                   aria-pressed={isActive}
-                  onClick={() => setSelectedIndex(index)}
+                  onClick={() => openMenu(index)}
                 >
                   {isActive ? (
                     <span className="mi-active-outer">
@@ -194,147 +227,9 @@ export default function MainMenu({ initialTab = 'profile' }: MainMenuProps) {
           </nav>
 
           <div className="pes-badge" aria-hidden="true">
-            <span className="pes-badge-text">Yudha Dev.</span>
-            <span className="pes-badge-num">26</span>
+            <LogoBadge />
           </div>
         </div>
-
-        <section aria-live="polite" className="pes-panel">
-          <div className="pes-kicker">{currentItem.kicker}</div>
-
-          {currentItem.id === 'profile' && (
-            <>
-              <h1 className="pes-hero-name">YUDHA NUGRAHA SYAILENDRA</h1>
-              <div className="pes-role-tag">FULLSTACK DEVELOPER</div>
-              <p className="pes-bio">
-                Experienced Fullstack Developer yang mengubah tantangan teknis
-                kompleks menjadi aplikasi web yang andal, berperforma tinggi,
-                dan memberi nilai bisnis nyata.
-              </p>
-              <div className="pes-stats-grid">
-                <div className="pes-stat-card">
-                  <div className="pes-stat-label">KLUB SAAT INI</div>
-                  <div className="pes-stat-value">ENIGMA Technology</div>
-                </div>
-                <div className="pes-stat-card">
-                  <div className="pes-stat-label">DEBUT</div>
-                  <div className="pes-stat-value">2022</div>
-                </div>
-                <div className="pes-stat-card">
-                  <div className="pes-stat-label">PROYEK</div>
-                  <div className="pes-stat-value">{PROJECTS.length} rilis</div>
-                </div>
-              </div>
-            </>
-          )}
-
-          {currentItem.id === 'career' && (
-            <>
-              <h2 className="pes-panel-title">RIWAYAT TRANSFER</h2>
-              {CAREER_ITEMS.map((item) => (
-                <div key={`${item.period}-${item.club}`} className="row pes-career-row">
-                  <div className="pes-career-period">{item.period}</div>
-                  <div className="pes-career-info">
-                    <div className="pes-career-club">{item.club}</div>
-                    <div className="pes-career-role">{item.role}</div>
-                  </div>
-                  <div className="pes-career-type">{item.type}</div>
-                </div>
-              ))}
-            </>
-          )}
-
-          {currentItem.id === 'projects' && (
-            <>
-              <h2 className="pes-panel-title pes-panel-title--compact">
-                KLASEMEN PROYEK
-              </h2>
-              <div className="scroll">
-                {PROJECTS.map((project) => (
-                  <a
-                    key={project.no}
-                    className="row pes-project-row"
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <div className="pes-project-no">{project.no}</div>
-                    <div className="pes-project-body">
-                      <div className="pes-project-name">{project.name}</div>
-                      <div className="pes-project-desc">{project.desc}</div>
-                      <div className="pes-project-stack">{project.stack}</div>
-                    </div>
-                    <div className="pes-project-cta">LIHAT ›</div>
-                  </a>
-                ))}
-              </div>
-            </>
-          )}
-
-          {currentItem.id === 'skills' && (
-            <>
-              <h2 className="pes-panel-title pes-panel-title--compact">
-                FORMASI SKILL
-              </h2>
-              <div className="scroll">
-                {SKILL_GROUPS.map((group) => (
-                  <div key={group.pos} className="pes-skill-row">
-                    <div className="pes-skill-pos">{group.pos}</div>
-                    <div className="pes-skill-name">{group.name}</div>
-                    <div className="pes-skill-chips">
-                      {group.items.map((skill) => (
-                        <span key={skill} className="pes-skill-chip">
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-
-          {currentItem.id === 'cv' && (
-            <>
-              <h2 className="pes-panel-title pes-panel-title--tight">
-                DATA PEMAIN
-              </h2>
-              <p className="pes-cv-desc">
-                Unduh CV lengkap: pengalaman, proyek, dan stack teknologi dalam
-                satu dokumen.
-              </p>
-              <a
-                className="pes-cv-btn"
-                href={CV_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                UNDUH CV
-              </a>
-            </>
-          )}
-
-          {currentItem.id === 'contact' && (
-            <>
-              <h2 className="pes-panel-title">HUBUNGI SAYA</h2>
-              {CONTACTS.map((contact) => {
-                const isMail = contact.url.startsWith('mailto:');
-                return (
-                  <a
-                    key={contact.label}
-                    className="row pes-contact-row"
-                    href={contact.url}
-                    target={isMail ? undefined : '_blank'}
-                    rel={isMail ? undefined : 'noopener noreferrer'}
-                  >
-                    <span className="pes-contact-label">{contact.label}</span>
-                    <span className="pes-contact-value">{contact.value}</span>
-                  </a>
-                );
-              })}
-            </>
-          )}
-        </section>
       </main>
 
       <footer className="pes-ticker-footer">

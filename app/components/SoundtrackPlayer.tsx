@@ -155,21 +155,15 @@ export default function SoundtrackPlayer({ ref }: SoundtrackPlayerProps) {
         }`}
         onClick={togglePlayback}
         aria-pressed={isPlaying}
-        aria-label={
-          isPlaying
-            ? 'Matikan musik latar Winning Eleven 10 - Edit Funk Jam'
-            : 'Putar musik latar Winning Eleven 10 - Edit Funk Jam'
-        }
-        title="Winning Eleven 10 - Edit Funk Jam (Tekan M untuk Play/Pause)"
+        aria-label={isPlaying ? 'Matikan musik latar' : 'Putar musik latar'}
+        title="Musik latar (Tekan M untuk Play/Pause)"
       >
         <span className="pes-bgm-eq" aria-hidden="true">
           <span className="pes-bgm-bar" />
           <span className="pes-bgm-bar" />
           <span className="pes-bgm-bar" />
         </span>
-        <span className="pes-bgm-label">BGM {isPlaying ? 'ON' : 'OFF'}</span>
-        <span className="pes-bgm-track">WE10 · EDIT FUNK JAM</span>
-      </button>
+        <span className="pes-bgm-label">BGM {isPlaying ? 'ON' : 'OFF'}</span>      </button>
     </>
   );
 }

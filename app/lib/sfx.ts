@@ -80,6 +80,33 @@ export function playSavingBlip() {
   tone(ac, { freq: 660, duration: 0.05, type: 'triangle', volume: 0.04 });
 }
 
+/** Two-note chime when a menu popup opens. */
+export function playMenuConfirm() {
+  const ac = getContext();
+  if (!ac) return;
+  tone(ac, { freq: 880, duration: 0.16, type: 'sine', volume: 0.1 });
+  tone(ac, { freq: 1320, start: 0.055, duration: 0.16, type: 'sine', volume: 0.1 });
+}
+
+/** Falling swoop when a menu popup closes. */
+export function playMenuBack() {
+  const ac = getContext();
+  if (!ac) return;
+  const t0 = ac.currentTime;
+  const osc = ac.createOscillator();
+  const gain = ac.createGain();
+
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(540, t0);
+  osc.frequency.exponentialRampToValueAtTime(240, t0 + 0.12);
+  gain.gain.setValueAtTime(0.09, t0);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.13);
+
+  osc.connect(gain).connect(ac.destination);
+  osc.start(t0);
+  osc.stop(t0 + 0.15);
+}
+
 /** "Ding" for "Save completed." */
 export function playSaveComplete() {
   const ac = getContext();

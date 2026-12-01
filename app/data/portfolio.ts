@@ -1,4 +1,12 @@
+import type { StaticImageData } from 'next/image';
+import desnetLogo from '@/public/images/logo/DESNET.png';
+import enigmaLogo from '@/public/images/logo/ENIGMA Technology.png';
+import ptGiiLogo from '@/public/images/logo/Logo PT GII.png';
+import pallakaLogo from '@/public/images/logo/Pallaka Techno.png';
+
 export type MenuId = 'profile' | 'career' | 'projects' | 'skills' | 'contact';
+
+export type LogoTone = 'light' | 'dark';
 
 export interface MenuItem {
   id: MenuId;
@@ -12,6 +20,8 @@ export interface CareerItem {
   club: string;
   role: string;
   type: string;
+  logo: StaticImageData;
+  logoTone: LogoTone;
 }
 
 export interface ProjectItem {
@@ -73,24 +83,32 @@ export const CAREER_ITEMS: CareerItem[] = [
     club: 'ENIGMA Technology',
     role: 'Fullstack Developer',
     type: 'FREELANCE',
+    logo: enigmaLogo,
+    logoTone: 'dark',
   },
   {
     period: 'JAN — MAR 2026',
     club: 'Pallaka Techno',
     role: 'Fullstack Developer',
     type: 'FULLTIME',
+    logo: pallakaLogo,
+    logoTone: 'light',
   },
   {
     period: 'JUN — NOV 2025',
     club: 'PT. DES Teknologi Informasi',
     role: 'Presales Engineer',
     type: 'FULLTIME',
+    logo: desnetLogo,
+    logoTone: 'light',
   },
   {
     period: 'JUL 2022 — JUL 2024',
     club: 'PT. Global Intelegensi Indonesia',
     role: 'Staff Programmer',
     type: 'FULLTIME',
+    logo: ptGiiLogo,
+    logoTone: 'light',
   },
 ];
 

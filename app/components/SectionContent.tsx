@@ -8,6 +8,7 @@ import {
   CV_URL,
   PROJECTS,
   SKILL_GROUPS,
+  type CareerItem,
   type MenuId,
 } from '@/app/data/portfolio';
 
@@ -15,10 +16,32 @@ interface SectionContentProps {
   id: MenuId;
 }
 
+interface ClubLogoBadgeProps {
+  club: string;
+  logo: CareerItem['logo'];
+  tone: CareerItem['logoTone'];
+  size?: 'sm' | 'md';
+}
+
+/** Framed company logo badge keeping light and dark marks legible. */
+function ClubLogoBadge({ club, logo, tone, size = 'md' }: ClubLogoBadgeProps) {
+  return (
+    <div className={`pes-club-logo pes-club-logo--${tone} pes-club-logo--${size}`}>
+      <Image
+        src={logo}
+        alt={`Logo ${club}`}
+        sizes={size === 'sm' ? '144px' : '(max-width: 640px) 120px, 136px'}
+        className="pes-club-logo-img"
+      />
+    </div>
+  );
+}
+
 /** Content of one menu section, shown inside the menu popup. */
 export default function SectionContent({ id }: SectionContentProps) {
   switch (id) {
-    case 'profile':
+    case 'profile': {
+      const currentClub = CAREER_ITEMS[0];
       return (
         <>
           <div className="pes-player">
@@ -45,17 +68,94 @@ export default function SectionContent({ id }: SectionContentProps) {
             </p>
           </div>
           <div className="pes-stats-grid">
-            <div className="pes-stat-card">
-              <div className="pes-stat-label">KLUB SAAT INI</div>
-              <div className="pes-stat-value">ENIGMA Technology</div>
+            <div className="pes-stat-card pes-stat-card--club">
+              <div className="pes-stat-head">
+                <span className="pes-stat-label">KLUB SAAT INI</span>
+                <span className="pes-stat-badge pes-stat-badge--active">
+                  <span className="pes-stat-dot" aria-hidden="true" />
+                  AKTIF
+                </span>
+              </div>
+              <div className="pes-stat-main">
+                <ClubLogoBadge
+                  club={currentClub.club}
+                  logo={currentClub.logo}
+                  tone={currentClub.logoTone}
+                  size="sm"
+                />
+              </div>
+              <div className="pes-stat-meta">
+                {currentClub.role} · {currentClub.type}
+              </div>
             </div>
             <div className="pes-stat-card">
-              <div className="pes-stat-label">DEBUT</div>
-              <div className="pes-stat-value">2022</div>
+              <div className="pes-stat-head">
+                <span className="pes-stat-label">DEBUT</span>
+                <span className="pes-stat-badge">PRO</span>
+              </div>
+              <div className="pes-stat-main pes-stat-number-wrap">
+                <span className="pes-stat-number">2022</span>
+                <span className="pes-stat-unit">JUL</span>
+              </div>
+              <div className="pes-stat-meta">
+                {CAREER_ITEMS.length} klub profesional
+              </div>
             </div>
             <div className="pes-stat-card">
-              <div className="pes-stat-label">PROYEK</div>
-              <div className="pes-stat-value">{PROJECTS.length} rilis</div>
+              <div className="pes-stat-head">
+                <span className="pes-stat-label">PROYEK</span>
+                <span className="pes-stat-badge">LIVE</span>
+              </div>
+              <div className="pes-stat-main pes-stat-number-wrap">
+                <span className="pes-stat-number">{PROJECTS.length}</span>
+                <span className="pes-stat-unit">RILIS</span>
+              </div>
+              <div className="pes-stat-meta">Web &amp; sistem produksi</div>
+            </div>
+          </div>
+          <div className="pes-clubs-section">
+            <div className="pes-clubs-head">
+              <span className="pes-stat-label">RIWAYAT KLUB</span>
+              <span className="pes-clubs-count">
+                {CAREER_ITEMS.length} KLUB · 2022 — KINI
+              </span>
+            </div>
+            <div className="pes-clubs-grid">
+              {CAREER_ITEMS.map((item, index) => {
+                const isCurrent = index === 0;
+                return (
+                  <div
+                    key={`${item.period}-${item.club}`}
+                    className={`pes-club-tile${isCurrent ? ' pes-club-tile--active' : ''}`}
+                  >
+                    <div className="pes-club-tile-top">
+                      <span className="pes-club-tile-period">
+                        {item.period}
+                      </span>
+                      <span
+                        className={`pes-stat-badge${isCurrent ? ' pes-stat-badge--active' : ''}`}
+                      >
+                        {isCurrent && (
+                          <span className="pes-stat-dot" aria-hidden="true" />
+                        )}
+                        {isCurrent ? 'AKTIF' : item.type}
+                      </span>
+                    </div>
+                    <div className="pes-club-tile-body">
+                      <ClubLogoBadge
+                        club={item.club}
+                        logo={item.logo}
+                        tone={item.logoTone}
+                        size="md"
+                      />
+                      <div className="pes-club-tile-info">
+                        <div className="pes-club-tile-name">{item.club}</div>
+                        <div className="pes-club-tile-role">{item.role}</div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
           <div className="pes-cv-card">
@@ -92,15 +192,25 @@ export default function SectionContent({ id }: SectionContentProps) {
         </>
       );
 
+    }
+
     case 'career':
       return (
         <>
           {CAREER_ITEMS.map((item) => (
             <div key={`${item.period}-${item.club}`} className="row pes-career-row">
               <div className="pes-career-period">{item.period}</div>
-              <div className="pes-career-info">
-                <div className="pes-career-club">{item.club}</div>
-                <div className="pes-career-role">{item.role}</div>
+              <div className="pes-career-club-wrap">
+                <ClubLogoBadge
+                  club={item.club}
+                  logo={item.logo}
+                  tone={item.logoTone}
+                  size="md"
+                />
+                <div className="pes-career-info">
+                  <div className="pes-career-club">{item.club}</div>
+                  <div className="pes-career-role">{item.role}</div>
+                </div>
               </div>
               <div className="pes-career-type">{item.type}</div>
             </div>

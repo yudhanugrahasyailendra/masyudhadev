@@ -4,7 +4,7 @@ import enigmaLogo from '@/public/images/logo/ENIGMA Technology.png';
 import ptGiiLogo from '@/public/images/logo/Logo PT GII.png';
 import pallakaLogo from '@/public/images/logo/Pallaka Techno.png';
 
-export type MenuId = 'profile' | 'career' | 'projects' | 'skills';
+export type MenuId = 'profile' | 'career' | 'projects';
 
 export type LogoTone = 'light' | 'dark';
 
@@ -32,10 +32,13 @@ export interface ProjectItem {
   url: string;
 }
 
-export interface SkillGroup {
+export type SkillZone = 'gk' | 'def' | 'mid' | 'atk';
+
+export interface CoreSkill {
   pos: string;
   name: string;
-  items: string[];
+  score: number;
+  zone: SkillZone;
 }
 
 export interface ContactItem {
@@ -49,7 +52,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'profile',
     label: 'ABOUT ME',
     kicker: 'PROFIL',
-    hint: 'Kenalan dulu dengan Yudha — profil, riwayat klub, unduh CV terbaru, dan info kontak ada di sini.',
+    hint: 'Kenalan dulu dengan Yudha — profil, riwayat klub, techstack, kontak, dan CV ada di sini.',
   },
   {
     id: 'career',
@@ -62,12 +65,6 @@ export const MENU_ITEMS: MenuItem[] = [
     label: 'PROJECTS',
     kicker: '11 PROYEK',
     hint: 'Klasemen proyek: dari sistem kepegawaian pemerintah kota hingga billing terminal peti kemas.',
-  },
-  {
-    id: 'skills',
-    label: 'TECHSTACK',
-    kicker: 'TECH STACK',
-    hint: 'Techstack: React, Next.js, Vue.js, TypeScript, Laravel, Java, Docker, PostgreSQL, dan lainnya.',
   },
 ];
 
@@ -183,46 +180,36 @@ export const PROJECTS: ProjectItem[] = RAW_PROJECTS.map((project, index) => ({
   url: project[3],
 }));
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const CORE_SKILLS: CoreSkill[] = [
   {
     pos: 'FW',
-    name: 'FRONTEND',
-    items: ['HTML5', 'CSS3', 'JavaScript (ES6)', 'TypeScript', 'React.js', 'Next.js', 'Vue.js'],
+    name: 'React.js',
+    score: 95,
+    zone: 'atk',
   },
   {
     pos: 'MF',
-    name: 'UI FRAMEWORKS',
-    items: ['TailwindCSS', 'Bootstrap', 'Material UI', 'Materio UI'],
+    name: 'Next.js',
+    score: 94,
+    zone: 'mid',
   },
   {
     pos: 'DM',
-    name: 'BACKEND',
-    items: ['Java', 'PHP (Laravel)', 'RESTful API'],
+    name: 'Vue.js',
+    score: 88,
+    zone: 'mid',
   },
   {
     pos: 'DF',
-    name: 'DATABASE',
-    items: ['MySQL', 'PostgreSQL', 'Oracle SQL'],
+    name: 'Laravel',
+    score: 92,
+    zone: 'def',
   },
   {
     pos: 'GK',
-    name: 'TOOLS',
-    items: [
-      'Git (GitLab, GitHub)',
-      'Docker',
-      'Figma',
-      'Visio',
-      'Axios',
-      'Redux',
-      'n8n',
-      'Postman API',
-      'Cypress',
-    ],
-  },
-  {
-    pos: 'SUB',
-    name: 'CMS',
-    items: ['WordPress'],
+    name: 'Supabase',
+    score: 86,
+    zone: 'gk',
   },
 ];
 

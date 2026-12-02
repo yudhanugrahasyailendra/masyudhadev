@@ -2,12 +2,12 @@ import Image from 'next/image';
 // Static import: the URL carries a content hash, so replacing the file
 // shows the new photo right away instead of a cached old one.
 import profilePhoto from '@/public/images/profile/Yudha.jpg';
+import TechStackView from './TechStackView';
 import {
   CAREER_ITEMS,
   CONTACTS,
   CV_URL,
   PROJECTS,
-  SKILL_GROUPS,
   type CareerItem,
   type MenuId,
 } from '@/app/data/portfolio';
@@ -43,74 +43,76 @@ export default function SectionContent({ id }: SectionContentProps) {
     case 'profile': {
       const currentClub = CAREER_ITEMS[0];
       return (
-        <>
-          <div className="pes-player">
-            <div className="pes-player-frame">
-              <figure className="pes-player-photo">
-                <Image
-                  src={profilePhoto}
-                  placeholder="blur"
-                  alt="Foto Yudha Nugraha Syailendra"
-                  fill
-                  sizes="(max-width: 640px) 110px, 190px"
-                  className="pes-player-img"
-                />
-              </figure>
+        <div className="pes-about-stack">
+          <div className="pes-about-hero">
+            <div className="pes-player">
+              <div className="pes-player-frame">
+                <figure className="pes-player-photo">
+                  <Image
+                    src={profilePhoto}
+                    placeholder="blur"
+                    alt="Foto Yudha Nugraha Syailendra"
+                    fill
+                    sizes="(max-width: 640px) 110px, 190px"
+                    className="pes-player-img"
+                  />
+                </figure>
+              </div>
+              <div className="pes-player-head">
+                <h2 className="pes-hero-name">YUDHA NUGRAHA SYAILENDRA</h2>
+                <div className="pes-role-tag">FULLSTACK DEVELOPER</div>
+              </div>
+              <p className="pes-bio pes-player-bio">
+                Fullstack Developer yang mengubah tantangan teknis
+                kompleks menjadi aplikasi web yang andal, berperforma tinggi,
+                dan memberi nilai bisnis nyata.
+              </p>
             </div>
-            <div className="pes-player-head">
-              <h2 className="pes-hero-name">YUDHA NUGRAHA SYAILENDRA</h2>
-              <div className="pes-role-tag">FULLSTACK DEVELOPER</div>
-            </div>
-            <p className="pes-bio pes-player-bio">
-              Fullstack Developer yang mengubah tantangan teknis
-              kompleks menjadi aplikasi web yang andal, berperforma tinggi,
-              dan memberi nilai bisnis nyata.
-            </p>
-          </div>
-          <div className="pes-stats-grid">
-            <div className="pes-stat-card pes-stat-card--club">
-              <div className="pes-stat-head">
-                <span className="pes-stat-label">KLUB SAAT INI</span>
-                <span className="pes-stat-badge pes-stat-badge--active">
-                  <span className="pes-stat-dot" aria-hidden="true" />
-                  AKTIF
-                </span>
+            <div className="pes-stats-grid">
+              <div className="pes-stat-card pes-stat-card--club">
+                <div className="pes-stat-head">
+                  <span className="pes-stat-label">SAAT INI</span>
+                  <span className="pes-stat-badge pes-stat-badge--active">
+                    <span className="pes-stat-dot" aria-hidden="true" />
+                    AKTIF
+                  </span>
+                </div>
+                <div className="pes-stat-main">
+                  <ClubLogoBadge
+                    club={currentClub.club}
+                    logo={currentClub.logo}
+                    tone={currentClub.logoTone}
+                    size="sm"
+                  />
+                </div>
+                <div className="pes-stat-meta">
+                  {currentClub.role} · {currentClub.type}
+                </div>
               </div>
-              <div className="pes-stat-main">
-                <ClubLogoBadge
-                  club={currentClub.club}
-                  logo={currentClub.logo}
-                  tone={currentClub.logoTone}
-                  size="sm"
-                />
+              <div className="pes-stat-card">
+                <div className="pes-stat-head">
+                  <span className="pes-stat-label">DEBUT</span>
+                  <span className="pes-stat-badge">PRO</span>
+                </div>
+                <div className="pes-stat-main pes-stat-number-wrap">
+                  <span className="pes-stat-number">2022</span>
+                  <span className="pes-stat-unit">JUL</span>
+                </div>
+                <div className="pes-stat-meta">
+                  {CAREER_ITEMS.length} Pengalaman professional
+                </div>
               </div>
-              <div className="pes-stat-meta">
-                {currentClub.role} · {currentClub.type}
+              <div className="pes-stat-card">
+                <div className="pes-stat-head">
+                  <span className="pes-stat-label">PROYEK</span>
+                  <span className="pes-stat-badge">LIVE</span>
+                </div>
+                <div className="pes-stat-main pes-stat-number-wrap">
+                  <span className="pes-stat-number">{PROJECTS.length}</span>
+                  <span className="pes-stat-unit">RILIS</span>
+                </div>
+                <div className="pes-stat-meta">Web &amp; sistem produksi</div>
               </div>
-            </div>
-            <div className="pes-stat-card">
-              <div className="pes-stat-head">
-                <span className="pes-stat-label">DEBUT</span>
-                <span className="pes-stat-badge">PRO</span>
-              </div>
-              <div className="pes-stat-main pes-stat-number-wrap">
-                <span className="pes-stat-number">2022</span>
-                <span className="pes-stat-unit">JUL</span>
-              </div>
-              <div className="pes-stat-meta">
-                {CAREER_ITEMS.length} klub profesional
-              </div>
-            </div>
-            <div className="pes-stat-card">
-              <div className="pes-stat-head">
-                <span className="pes-stat-label">PROYEK</span>
-                <span className="pes-stat-badge">LIVE</span>
-              </div>
-              <div className="pes-stat-main pes-stat-number-wrap">
-                <span className="pes-stat-number">{PROJECTS.length}</span>
-                <span className="pes-stat-unit">RILIS</span>
-              </div>
-              <div className="pes-stat-meta">Web &amp; sistem produksi</div>
             </div>
           </div>
           <div className="pes-clubs-section">
@@ -158,6 +160,7 @@ export default function SectionContent({ id }: SectionContentProps) {
               })}
             </div>
           </div>
+          <TechStackView />
           <div className="pes-contacts-section">
             <div className="pes-clubs-head">
               <span className="pes-stat-label">KONTAK</span>
@@ -221,7 +224,7 @@ export default function SectionContent({ id }: SectionContentProps) {
               UNDUH CV
             </a>
           </div>
-        </>
+        </div>
       );
 
     }
@@ -270,27 +273,6 @@ export default function SectionContent({ id }: SectionContentProps) {
                 </div>
                 <div className="pes-project-cta">LIHAT ›</div>
               </a>
-            ))}
-          </div>
-        </>
-      );
-
-    case 'skills':
-      return (
-        <>
-          <div>
-            {SKILL_GROUPS.map((group) => (
-              <div key={group.pos} className="pes-skill-row">
-                <div className="pes-skill-pos">{group.pos}</div>
-                <div className="pes-skill-name">{group.name}</div>
-                <div className="pes-skill-chips">
-                  {group.items.map((skill) => (
-                    <span key={skill} className="pes-skill-chip">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
             ))}
           </div>
         </>

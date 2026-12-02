@@ -129,11 +129,13 @@
 }
 
 @keyframes pes-bgm-blink {
+
   0%,
   100% {
     border-color: rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.04);
   }
+
   50% {
     border-color: #ff5a63;
     background: rgba(224, 48, 58, 0.32);
@@ -141,16 +143,19 @@
 }
 
 @keyframes pes-bgm-blink-text {
+
   0%,
   100% {
     color: #b8b8c0;
   }
+
   50% {
     color: #ffffff;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .pes-bgm-btn.needs-gesture,
   .pes-bgm-btn.needs-gesture .pes-bgm-label {
     animation: none;
@@ -200,6 +205,7 @@
   0% {
     height: 3px;
   }
+
   100% {
     height: 12px;
   }
@@ -249,16 +255,14 @@
   --cy: calc(var(--u) * 20);
   padding: calc(var(--u) * 34) calc(var(--u) * 58) calc(var(--u) * 45);
   background: linear-gradient(180deg, #405159 0%, #37474e 50%, #2f3c42 100%);
-  clip-path: polygon(
-    var(--cx) 0,
-    calc(100% - var(--cx)) 0,
-    100% var(--cy),
-    100% calc(100% - var(--cy)),
-    calc(100% - var(--cx)) 100%,
-    var(--cx) 100%,
-    0 calc(100% - var(--cy)),
-    0 var(--cy)
-  );
+  clip-path: polygon(var(--cx) 0,
+      calc(100% - var(--cx)) 0,
+      100% var(--cy),
+      100% calc(100% - var(--cy)),
+      calc(100% - var(--cx)) 100%,
+      var(--cx) 100%,
+      0 calc(100% - var(--cy)),
+      0 var(--cy));
 }
 
 .pes-mc-body {
@@ -355,10 +359,12 @@
 }
 
 @keyframes pes-mc-cursor-blink {
+
   0%,
   100% {
     filter: brightness(1.12) saturate(1.1);
   }
+
   50% {
     filter: brightness(0.72) saturate(0.85);
   }
@@ -385,11 +391,9 @@
   position: absolute;
   inset: 0;
   transform-origin: left center;
-  background: repeating-linear-gradient(
-    90deg,
-    #22b4e8 0 calc(var(--u) * 28),
-    #1a8ab5 calc(var(--u) * 28) calc(var(--u) * 32)
-  );
+  background: repeating-linear-gradient(90deg,
+      #22b4e8 0 calc(var(--u) * 28),
+      #1a8ab5 calc(var(--u) * 28) calc(var(--u) * 32));
   animation: pes-mc-progress var(--mc-save-ms, 2600ms) linear forwards;
 }
 
@@ -402,6 +406,7 @@
   from {
     transform: scaleX(0);
   }
+
   to {
     transform: scaleX(1);
   }
@@ -411,6 +416,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -442,6 +448,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .pes-mc,
   .pes-mc-btn.is-selected {
     animation: none;
@@ -669,6 +676,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .pes-modal-card,
   .pes-modal-backdrop.is-closing .pes-modal-card {
     animation: none;
@@ -695,10 +703,12 @@
 }
 
 @keyframes pes-intro-black {
+
   0%,
   62% {
     opacity: 1;
   }
+
   75%,
   100% {
     opacity: 0;
@@ -719,10 +729,12 @@
 }
 
 @keyframes pes-hex-lines-scale {
+
   0%,
   16% {
     transform: scale(0.84);
   }
+
   42%,
   100% {
     transform: scale(1.14);
@@ -736,18 +748,22 @@
 }
 
 @keyframes pes-hex-seg-draw {
+
   0%,
   17% {
     stroke-dashoffset: 240;
     opacity: 0;
   }
+
   21% {
     opacity: 1;
   }
+
   35% {
     stroke-dashoffset: 0;
     opacity: 0.95;
   }
+
   46%,
   100% {
     stroke-dashoffset: 0;
@@ -762,15 +778,18 @@
 }
 
 @keyframes pes-hex-glow {
+
   0%,
   31% {
     opacity: 0;
     transform: scale(0.95);
   }
+
   42% {
     opacity: 0.92;
     transform: scale(1.06);
   }
+
   56%,
   100% {
     opacity: 0;
@@ -785,19 +804,23 @@
 }
 
 @keyframes pes-hex-flash {
+
   0%,
   44% {
     opacity: 0;
     transform: scale(0.22);
   }
+
   53% {
     opacity: 0.92;
     transform: scale(0.86);
   }
+
   65% {
     opacity: 1;
     transform: scale(2.85);
   }
+
   88%,
   100% {
     opacity: 0;
@@ -816,20 +839,24 @@
 }
 
 @keyframes pes-emblem-fade {
+
   0%,
   8% {
     opacity: 0;
     transform: scale(0.95);
   }
+
   16%,
   54% {
     opacity: 1;
     transform: scale(1);
   }
+
   66% {
     opacity: 0.22;
     transform: scale(1.03);
   }
+
   73%,
   100% {
     opacity: 0;
@@ -853,16 +880,20 @@
 }
 
 @keyframes pes-whitewash {
+
   0%,
   58% {
     opacity: 0;
   }
+
   65% {
     opacity: 0.96;
   }
+
   70% {
     opacity: 0.85;
   }
+
   92%,
   100% {
     opacity: 0;
@@ -879,6 +910,7 @@
     clip-path: inset(0 0 100% 0);
     opacity: 0.35;
   }
+
   to {
     clip-path: inset(0 0 0 0);
     opacity: 1;
@@ -893,6 +925,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -908,6 +941,7 @@
     opacity: 0;
     transform: translateX(-22px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -923,6 +957,7 @@
     opacity: 0;
     transform: scale(0.92);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -939,11 +974,13 @@
     transform: rotate(-8deg) scale(0.8);
     filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.95));
   }
+
   45% {
     opacity: 1;
     transform: rotate(-8deg) scale(1.05);
     filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.85));
   }
+
   100% {
     opacity: 1;
     transform: rotate(-8deg) scale(1);
@@ -961,6 +998,7 @@
     opacity: 0;
     transform: scaleY(0.15);
   }
+
   to {
     opacity: 1;
     transform: scaleY(1);
@@ -968,6 +1006,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .pes-intro,
   .pes-shell.is-intro .pes-bg-svg,
   .pes-shell.is-intro .pes-header,
@@ -1156,6 +1195,7 @@
     'photo bio';
   grid-template-rows: auto 1fr;
   column-gap: clamp(16px, 2.4vw, 26px);
+  row-gap: 10px;
   align-items: start;
 }
 
@@ -1190,8 +1230,60 @@
   min-width: 0;
 }
 
-.pes-player-bio {
+.pes-player-dossier {
   grid-area: bio;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid #e0303a;
+  border-radius: 4px;
+  background:
+    linear-gradient(110deg, rgba(224, 48, 58, 0.1) 0%, rgba(24, 24, 30, 0.94) 45%, rgba(15, 15, 19, 0.98) 100%);
+}
+
+.pes-dossier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pes-dossier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.pes-dossier-row {
+  display: grid;
+  grid-template-columns: 102px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13px;
+  line-height: 1.42;
+}
+
+.pes-dossier-key {
+  font-weight: 700;
+  color: #9e9eac;
+  letter-spacing: 0.02em;
+}
+
+.pes-dossier-val,
+.pes-dossier-stats {
+  margin: 0;
+  color: #f0f0f5;
+  min-width: 0;
+}
+
+.pes-dossier-score {
+  color: #ff7b82;
+  font-weight: 800;
 }
 
 .pes-about-stack {
@@ -1655,7 +1747,7 @@
   background: #101622;
 }
 
-.pes-we-bar--split > span {
+.pes-we-bar--split>span {
   height: 100%;
   background: linear-gradient(180deg, #4b6796 0%, #2a3e63 52%, #192642 100%);
 }
@@ -2194,6 +2286,7 @@
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -2399,7 +2492,13 @@
       'bio bio';
     grid-template-rows: auto auto;
     column-gap: 14px;
+    row-gap: 12px;
     align-items: center;
+  }
+
+  .pes-dossier-row {
+    grid-template-columns: 92px minmax(0, 1fr);
+    font-size: 12.5px;
   }
 
   .pes-player-head {

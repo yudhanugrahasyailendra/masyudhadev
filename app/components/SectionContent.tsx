@@ -16,6 +16,23 @@ interface SectionContentProps {
   id: MenuId;
 }
 
+const PLAYER_FACTS: ReadonlyArray<{ label: string; value: string }> = [
+  { label: 'Position', value: 'Software Engineer (Fullstack Developer)' },
+  { label: 'Sub Position', value: 'Presales Engineer, AI Product Enginner' },
+  { label: 'Home Ground', value: 'Makassar, Sulawesi Selatan' },
+  { label: 'Experience', value: '4+ seasons' },
+  {
+    label: 'Special Ability',
+    value: 'Reads the game. Turns client needs into winning products.',
+  },
+];
+
+const PLAYER_STATS: ReadonlyArray<{ label: string; value: number }> = [
+  { label: 'Speed', value: 85 },
+  { label: 'Accuracy', value: 100 },
+  { label: 'Consistency', value: 90 },
+];
+
 interface ClubLogoBadgeProps {
   club: string;
   logo: CareerItem['logo'];
@@ -60,13 +77,35 @@ export default function SectionContent({ id }: SectionContentProps) {
               </div>
               <div className="pes-player-head">
                 <h2 className="pes-hero-name">YUDHA NUGRAHA SYAILENDRA</h2>
-                <div className="pes-role-tag">FULLSTACK DEVELOPER</div>
               </div>
-              <p className="pes-bio pes-player-bio">
-                Fullstack Developer yang mengubah tantangan teknis
-                kompleks menjadi aplikasi web yang andal, berperforma tinggi,
-                dan memberi nilai bisnis nyata.
-              </p>
+              <div className="pes-player-dossier">
+                <div className="pes-dossier-head">
+                  <span className="pes-stat-label">PLAYER PROFILE</span>
+                  {/* <span className="pes-stat-badge">WE10 SCOUT</span> */}
+                </div>
+                <dl className="pes-dossier-list">
+                  {PLAYER_FACTS.map((fact) => (
+                    <div key={fact.label} className="pes-dossier-row">
+                      <dt className="pes-dossier-key">{fact.label}:</dt>
+                      <dd className="pes-dossier-val">{fact.value}</dd>
+                    </div>
+                  ))}
+                  <div className="pes-dossier-row">
+                    <dt className="pes-dossier-key">Stats:</dt>
+                    <dd className="pes-dossier-stats">
+                      {PLAYER_STATS.map((stat, idx) => (
+                        <span key={stat.label} className="pes-dossier-stat">
+                          {stat.label}{' '}
+                          <strong className="pes-dossier-score">
+                            {stat.value}
+                          </strong>
+                          {idx < PLAYER_STATS.length - 1 ? ' · ' : ''}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
             </div>
             <div className="pes-stats-grid">
               <div className="pes-stat-card pes-stat-card--club">
@@ -115,7 +154,7 @@ export default function SectionContent({ id }: SectionContentProps) {
               </div>
             </div>
           </div>
-          <div className="pes-clubs-section">
+          {/* <div className="pes-clubs-section">
             <div className="pes-clubs-head">
               <span className="pes-stat-label">RIWAYAT KLUB</span>
               <span className="pes-clubs-count">
@@ -159,7 +198,7 @@ export default function SectionContent({ id }: SectionContentProps) {
                 );
               })}
             </div>
-          </div>
+          </div> */}
           <TechStackView />
           <div className="pes-contacts-section">
             <div className="pes-clubs-head">

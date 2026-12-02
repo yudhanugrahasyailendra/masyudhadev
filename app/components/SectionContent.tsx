@@ -158,6 +158,38 @@ export default function SectionContent({ id }: SectionContentProps) {
               })}
             </div>
           </div>
+          <div className="pes-contacts-section">
+            <div className="pes-clubs-head">
+              <span className="pes-stat-label">KONTAK</span>
+              <span className="pes-clubs-count">
+                {CONTACTS.length} KANAL
+              </span>
+            </div>
+            <div className="pes-contacts-grid">
+              {CONTACTS.map((contact) => {
+                const isMail = contact.url.startsWith('mailto:');
+                return (
+                  <a
+                    key={contact.label}
+                    className="pes-contact-row"
+                    href={contact.url}
+                    target={isMail ? undefined : '_blank'}
+                    rel={isMail ? undefined : 'noopener noreferrer'}
+                  >
+                    <div className="pes-contact-top">
+                      <span className="pes-contact-label">
+                        {contact.label}
+                      </span>
+                      <span className="pes-contact-cta" aria-hidden="true">
+                        {isMail ? 'EMAIL ↗' : 'BUKA ↗'}
+                      </span>
+                    </div>
+                    <span className="pes-contact-value">{contact.value}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
           <div className="pes-cv-card">
             <div className="pes-cv-card-text">
               <span className="pes-cv-card-kicker">CURRICULUM VITAE</span>
@@ -261,27 +293,6 @@ export default function SectionContent({ id }: SectionContentProps) {
               </div>
             ))}
           </div>
-        </>
-      );
-
-    case 'contact':
-      return (
-        <>
-          {CONTACTS.map((contact) => {
-            const isMail = contact.url.startsWith('mailto:');
-            return (
-              <a
-                key={contact.label}
-                className="row pes-contact-row"
-                href={contact.url}
-                target={isMail ? undefined : '_blank'}
-                rel={isMail ? undefined : 'noopener noreferrer'}
-              >
-                <span className="pes-contact-label">{contact.label}</span>
-                <span className="pes-contact-value">{contact.value}</span>
-              </a>
-            );
-          })}
         </>
       );
   }

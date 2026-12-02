@@ -4,7 +4,7 @@ import enigmaLogo from '@/public/images/logo/ENIGMA Technology.png';
 import ptGiiLogo from '@/public/images/logo/Logo PT GII.png';
 import pallakaLogo from '@/public/images/logo/Pallaka Techno.png';
 
-export type MenuId = 'profile' | 'career' | 'projects' | 'skills' | 'contact';
+export type MenuId = 'profile' | 'career' | 'projects' | 'skills';
 
 export type LogoTone = 'light' | 'dark';
 
@@ -49,7 +49,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'profile',
     label: 'ABOUT ME',
     kicker: 'PROFIL',
-    hint: 'Kenalan dulu dengan Yudha — fullstack developer yang siap turun ke lapangan untuk proyek web kamu. Unduh CV terbaru di sini.',
+    hint: 'Kenalan dulu dengan Yudha — profil, riwayat klub, unduh CV terbaru, dan info kontak ada di sini.',
   },
   {
     id: 'career',
@@ -68,12 +68,6 @@ export const MENU_ITEMS: MenuItem[] = [
     label: 'TECHSTACK',
     kicker: 'TECH STACK',
     hint: 'Techstack: React, Next.js, Vue.js, TypeScript, Laravel, Java, Docker, PostgreSQL, dan lainnya.',
-  },
-  {
-    id: 'contact',
-    label: 'CONTACT ME',
-    kicker: 'KONTAK',
-    hint: 'Mau ajak kerja sama? Kirim email atau sapa lewat GitHub, LinkedIn, dan Instagram.',
   },
 ];
 

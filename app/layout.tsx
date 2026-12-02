@@ -28,7 +28,7 @@ const mplusRounded = M_PLUS_Rounded_1c({
 });
 
 export const metadata: Metadata = {
-  title: 'Yudha - Main Menu',
+  title: 'Yudha Nugraha Syailendra - Software Engineer (Winning Eleven 10 Portfolio)',
   description: 'Portfolio Yudha Nugraha Syailendra, Fullstack Developer',
 };
 

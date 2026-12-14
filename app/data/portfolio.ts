@@ -237,4 +237,4 @@ export const CONTACTS: ContactItem[] = [
 ];
 
 export const CV_URL =
-  'https://drive.google.com/file/d/1NCIw0AfrCF5jtA2yBAXZ8DRaecZBCMeK/view?usp=sharing';
+  'https://drive.google.com/file/d/1Uf78UWDTcQXDIs4WiR9gSExksV9_hBml/view?usp=sharing';
